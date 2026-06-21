@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Banner -->
+<section class="detail-banner" {% if project.main_image %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ project.main_image.url }}') no-repeat center center / cover;"{% elif global_media.portfolio %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ global_media.portfolio.image_file.url }}') no-repeat center center / cover;"{% endif %}>
+    <div class="container py-4">
+        <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">{{ project.get_category_display }}</span>
+        <h1 class="display-5 font-heading text-white">{{ project.title }}</h1>
+        <p class="lead opacity-80 mt-2">{{ project.short_description }}</p>
+    </div>
+</section>
+
+<!-- Project Details Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Left Side: Main details, Descriptions -->
+            <div class="col-lg-8">
+                <!-- Image Gallery Carousel if secondary images exist, else single main image -->
+                {% if gallery %}
+                    <div id="projectCarousel" class="carousel slide rounded-4 shadow-sm overflow-hidden mb-5" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            {% for img in gallery %}
+                                <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="{{ forloop.counter }}" aria-label="Slide {{ forloop.counter|add:1 }}"></button>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="carousel-inner" style="max-height: 480px;">
+                            <div class="carousel-item active">
+                                <img src="{{ project.main_image.url }}" class="d-block w-100 object-fit-cover" alt="{{ project.title }}" style="height: 480px;">
+                                <div class="carousel-caption d-none d-md-block" style="background-color: rgba(10,25,47,0.7); border-radius: 8px;">
+                                    <h5 class="mb-0">Main Showcase View</h5>
+                                </div>
+                            </div>
+                            {% for img in gallery %}
+                                <div class="carousel-item">
+                                    <img src="{{ img.image.url }}" class="d-block w-100 object-fit-cover" alt="{{ img.caption|default:project.title }}" style="height: 480px;">
+                                    {% if img.caption %}
+                                    <div class="carousel-caption d-none d-md-block" style="background-color: rgba(10,25,47,0.7); border-radius: 8px;">
+                                        <h5 class="mb-0">{{ img.caption }}</h5>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                {% else %}
+                    <img src="{{ project.main_image.url }}" alt="{{ project.title }}" class="img-fluid rounded-4 shadow-sm mb-5 w-100" style="max-height: 450px; object-fit: cover;">
+                {% endif %}
+                
+                <h3 class="font-heading mb-4 text-primary">Project Overview</h3>
+                <div class="text-muted mb-5 fs-6 leading-relaxed">
+                    {{ project.full_description|safe }}
+                </div>
+            </div>
+            
+            <!-- Right Side: Specs panel -->
+            <div class="col-lg-4">
+                <div class="card border-0 bg-light p-4 rounded-4 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h4 class="font-heading mb-4 text-primary border-bottom pb-2">Project Details</h4>
+                        
+                        <div class="mb-4">
+                            <span class="small text-muted d-block uppercase font-heading fw-bold">Client Name</span>
+                            <span class="text-dark fw-semibold">{% if project.client_name %}{{ project.client_name }}{% else %}Confidential client{% endif %}</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <span class="small text-muted d-block uppercase font-heading fw-bold">Category</span>
+                            <span class="text-dark fw-semibold">{{ project.get_category_display }}</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <span class="small text-muted d-block uppercase font-heading fw-bold">Completion Date</span>
+                            <span class="text-dark fw-semibold">{{ project.completion_date|date:"F d, Y" }}</span>
+                        </div>
+                        
+                        {% if project.get_tech_list %}
+                        <div class="mb-4">
+                            <span class="small text-muted d-block uppercase font-heading fw-bold mb-2">Technologies Used</span>
+                            <div class="d-flex flex-wrap gap-1">
+                                {% for tech in project.get_tech_list %}
+                                    <span class="badge bg-secondary text-primary font-heading">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if project.project_url %}
+                        <div class="pt-3">
+                            <a href="{{ project.project_url }}" target="_blank" class="btn btn-accent-custom w-100 py-3">
+                                <i class="bi bi-box-arrow-up-right me-2"></i>Visit Live Website
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="card border-0 bg-primary text-white p-4 rounded-4 shadow-sm text-center">
+                    <h5 class="font-heading text-white mb-3">Interested in similar results?</h5>
+                    <p class="text-white-50 small mb-4">Contact Zars IT today to explore ideas and get an estimate for your custom system.</p>
+                    <a href="{% url 'contact:quote' %}" class="btn btn-primary-custom w-100">Talk To Our Experts</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

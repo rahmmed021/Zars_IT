@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Banner -->
+<section class="detail-banner" 
+         {% if service.image %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ service.image.url }}') no-repeat center center / cover;"{% endif %}>
+    <div class="container py-4">
+        <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">{{ service.get_category_display }}</span>
+        <h1 class="display-5 font-heading text-white">{{ service.title }}</h1>
+        <p class="lead opacity-80 mt-2">{{ service.short_description }}</p>
+    </div>
+</section>
+
+<!-- Service Details Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Left Panel: Content -->
+            <div class="col-lg-8">
+                {% if service.image %}
+                    <img src="{{ service.image.url }}" alt="{{ service.title }}" class="img-fluid rounded-4 shadow-sm mb-5 w-100" style="max-height: 400px; object-fit: cover;">
+                {% endif %}
+                
+                <h3 class="font-heading mb-4 text-primary">Service Overview</h3>
+                <div class="text-muted mb-5 fs-6 leading-relaxed">
+                    {{ service.full_description|safe }}
+                </div>
+                
+                {% if features %}
+                    <h3 class="font-heading mb-4 text-primary">Key Service Features</h3>
+                    <div class="row g-3 mb-5">
+                        {% for feat in features %}
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center p-3 bg-light rounded-3 border-start border-3 border-secondary">
+                                    <i class="bi bi-check-circle-fill text-secondary fs-5 me-3"></i>
+                                    <span class="fw-medium text-dark">{{ feat.feature_text }}</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                {% if service.get_tech_list %}
+                    <h3 class="font-heading mb-4 text-primary">Technologies & Tools</h3>
+                    <div class="d-flex flex-wrap gap-2 mb-5">
+                        {% for tech in service.get_tech_list %}
+                            <span class="badge bg-primary text-white font-heading px-3 py-2 fs-6 rounded">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Right Panel: Sidebar -->
+            <div class="col-lg-4">
+                <div class="card border-0 bg-primary text-white p-4 rounded-4 shadow-sm mb-4">
+                    <div class="card-body text-center py-4">
+                        <div class="card-icon bg-white bg-opacity-10 text-secondary mx-auto">
+                            <i class="bi {{ service.icon }}"></i>
+                        </div>
+                        <h4 class="font-heading text-white mt-3">Need This Service?</h4>
+                        <p class="text-white-50 small my-3">Let's discuss your project scope and schedule a callback with our tech consultants.</p>
+                        
+                        <div class="my-4">
+                            <span class="small text-white-50 d-block">Starting price</span>
+                            <span class="display-5 text-secondary font-heading fw-bold">${{ service.starting_price }}</span>
+                        </div>
+                        
+                        <a href="{% url 'contact:quote' %}?service={{ service.id }}" class="btn btn-primary-custom w-100 py-3 mb-2">
+                            Request a Quote
+                        </a>
+                        <a href="{% url 'contact:contact' %}?service={{ service.id }}" class="btn btn-secondary-custom w-100 py-3">
+                            General Inquiry
+                        </a>
+                    </div>
+                </div>
+                
+                {% if packages %}
+                    <h4 class="font-heading mb-3 mt-5">Available Packages</h4>
+                    {% for pkg in packages %}
+                        <div class="card border-light shadow-sm p-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="font-heading text-primary mb-0">{{ pkg.package_name }}</h6>
+                                <span class="badge bg-secondary text-primary font-heading">${{ pkg.price|floatformat:0 }}</span>
+                            </div>
+                            <p class="small text-muted mb-2">Duration: {{ pkg.duration }}</p>
+                            <a href="{% url 'core:pricing' %}" class="small text-secondary fw-semibold text-decoration-none">View features <i class="bi bi-chevron-right"></i></a>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

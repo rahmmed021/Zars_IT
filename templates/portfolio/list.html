@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Banner -->
+<section class="detail-banner" {% if global_media.portfolio %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ global_media.portfolio.image_file.url }}') no-repeat center center / cover;"{% endif %}>
+    <div class="container py-4">
+        <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">OUR DELIVERABLES</span>
+        <h1 class="display-5 font-heading">Our Portfolio</h1>
+        <p class="lead opacity-80 mt-2">Explore the digital products and business support solutions we have delivered.</p>
+    </div>
+</section>
+
+<!-- Portfolio Filter & Grid -->
+<section class="section-padding">
+    <div class="container">
+        
+        <!-- Category Filter Tabs -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-auto">
+                <div class="d-flex flex-wrap gap-2 justify-content-center">
+                    <a href="{% url 'portfolio:list' %}" class="btn {% if not selected_category %}btn-primary-custom{% else %}btn-outline-primary rounded-pill px-4 py-2{% endif %}">
+                        All Projects
+                    </a>
+                    {% for cat_val, cat_lbl in categories %}
+                        <a href="{% url 'portfolio:list' %}?category={{ cat_val }}" class="btn {% if selected_category == cat_val %}btn-primary-custom{% else %}btn-outline-primary rounded-pill px-4 py-2{% endif %}">
+                            {{ cat_lbl }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Grid list -->
+        <div class="row g-4">
+            {% if projects %}
+                {% for proj in projects %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card card-custom d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="card-image-wrapper">
+                                    {% if proj.main_image %}
+                                        <img src="{{ proj.main_image.url }}" alt="{{ proj.title }}">
+                                    {% else %}
+                                        <img src="{% static 'img/placeholder.png' %}" alt="Placeholder">
+                                    {% endif %}
+                                </div>
+                                <div class="card-custom-body">
+                                    <span class="badge-custom mb-3 d-inline-block">{{ proj.get_category_display }}</span>
+                                    <h4 class="font-heading mb-2">{{ proj.title }}</h4>
+                                    <p class="text-muted small mb-0">{{ proj.short_description|truncatechars:120 }}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card-custom-body pt-0">
+                                <hr class="my-3">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <span class="small text-muted"><i class="bi bi-calendar3 me-2"></i>{{ proj.completion_date|date:"M Y" }}</span>
+                                    <a href="{% url 'portfolio:detail' proj.slug %}" class="text-secondary fw-semibold text-decoration-none small">Case Study <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-muted py-5">
+                    <i class="bi bi-folder2-open display-1 mb-3 text-secondary"></i>
+                    <p class="lead">No projects found in this category.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

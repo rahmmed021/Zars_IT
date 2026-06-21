@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Banner -->
+<section class="detail-banner" {% if global_media.blog %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ global_media.blog.image_file.url }}') no-repeat center center / cover;"{% endif %}>
+    <div class="container py-4">
+        <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">ZARS IT INSIGHTS</span>
+        <h1 class="display-5 font-heading">Our Blog</h1>
+        <p class="lead opacity-80 mt-2">Read tech insights, branding tutorials, and US tax code compliance articles.</p>
+    </div>
+</section>
+
+<!-- Blog Index Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Left Side: Blog posts listing -->
+            <div class="col-lg-8">
+                <div class="row g-4">
+                    {% if posts %}
+                        {% for post in posts %}
+                            <div class="col-md-6">
+                                <div class="card card-custom d-flex flex-column justify-content-between">
+                                    <div>
+                                        <div class="card-image-wrapper">
+                                            {% if post.featured_image %}
+                                                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+                                            {% else %}
+                                                <img src="{% static 'img/placeholder.png' %}" alt="Placeholder">
+                                            {% endif %}
+                                        </div>
+                                        <div class="card-custom-body">
+                                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                                <span class="badge-custom">{{ post.category.name }}</span>
+                                                <span class="small text-muted">{{ post.published_date|date:"M d, Y" }}</span>
+                                            </div>
+                                            <h4 class="font-heading mb-3">{{ post.title|truncatechars:65 }}</h4>
+                                            <p class="text-muted small mb-0">{{ post.short_summary|truncatechars:120 }}</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="card-custom-body pt-0">
+                                        <hr class="my-3">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <span class="small text-muted"><i class="bi bi-person-fill text-secondary me-2"></i>{{ post.author_name }}</span>
+                                            <a href="{% url 'blog:detail' post.slug %}" class="text-secondary fw-semibold text-decoration-none small">Read Article <i class="bi bi-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                        
+                        <!-- Pagination controls -->
+                        {% if is_paginated %}
+                        <div class="col-12 mt-5">
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination justify-content-center">
+                                    {% if page_obj.has_previous %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}" aria-label="Previous">
+                                                <span aria-hidden="true">&laquo;</span>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                    
+                                    {% for num in page_obj.paginator.page_range %}
+                                        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                                            <a class="page-link" href="?page={{ num }}{% if selected_category %}&category={{ selected_category }}{% endif %}">{{ num }}</a>
+                                        </li>
+                                    {% endfor %}
+                                    
+                                    {% if page_obj.has_next %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}" aria-label="Next">
+                                                <span aria-hidden="true">&raquo;</span>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                        </div>
+                        {% endif %}
+                        
+                    {% else %}
+                        <div class="col-12 text-center text-muted py-5">
+                            <i class="bi bi-journal-x display-1 mb-3 text-secondary"></i>
+                            <p class="lead">No blog articles are currently available.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Right Side: Sidebar -->
+            <div class="col-lg-4">
+                <!-- Categories Widget -->
+                <div class="card border-light shadow-sm p-4 mb-4">
+                    <h4 class="font-heading mb-3 text-primary border-bottom pb-2">Categories</h4>
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'blog:list' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {% if not selected_category %}fw-bold text-secondary{% endif %}">
+                            All Categories
+                        </a>
+                        {% for cat in categories %}
+                            <a href="{% url 'blog:list' %}?category={{ cat.slug }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {% if selected_category == cat.slug %}fw-bold text-secondary{% endif %}">
+                                {{ cat.name }}
+                                <span class="badge bg-light text-primary border border-secondary border-opacity-10 rounded-pill">{{ cat.posts.count }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Recent Posts Widget -->
+                {% if recent_posts %}
+                <div class="card border-light shadow-sm p-4 mb-4">
+                    <h4 class="font-heading mb-3 text-primary border-bottom pb-2">Recent Articles</h4>
+                    {% for rpost in recent_posts %}
+                        <div class="d-flex mb-3 align-items-start">
+                            {% if rpost.featured_image %}
+                                <img src="{{ rpost.featured_image.url }}" alt="{{ rpost.title }}" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-secondary text-primary rounded d-flex align-items-center justify-content-center me-3 font-heading fw-bold" style="min-width: 60px; height: 60px;">
+                                    IT
+                                </div>
+                            {% endif %}
+                            <div>
+                                <h6 class="mb-1" style="font-size: 0.9rem; line-height: 1.3;">
+                                    <a href="{% url 'blog:detail' rpost.slug %}" class="text-decoration-none text-dark hover-secondary">{{ rpost.title|truncatechars:45 }}</a>
+                                </h6>
+                                <span class="small text-muted" style="font-size: 0.75rem;">{{ rpost.published_date|date:"F d, Y" }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

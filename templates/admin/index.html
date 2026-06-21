@@ -1,0 +1,72 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}Website Control Panel | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="zars-dashboard">
+    <div class="zars-dashboard-grid">
+        <a class="zars-dashboard-card" href="{% url 'admin:core_sitesetting_changelist' %}">
+            <strong>Company Info</strong>
+            <span>Logo, contact details, hero, footer, mission, and vision.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:services_service_changelist' %}">
+            <strong>Services</strong>
+            <span>Service pages, icons, images, features, pricing, and status.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:blog_blogpost_changelist' %}">
+            <strong>Blog Posts</strong>
+            <span>Articles, featured images, authors, tags, publishing, and SEO.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:blog_blogcategory_changelist' %}">
+            <strong>Blog Categories</strong>
+            <span>Organize blog articles by active, searchable categories.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:portfolio_project_changelist' %}">
+            <strong>Portfolio</strong>
+            <span>Projects, clients, galleries, technologies, and live URLs.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:media_gallery_mediaimage_changelist' %}">
+            <strong>Media Gallery</strong>
+            <span>Hero, about, service, blog, portfolio, CTA, and contact images.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:core_teammember_changelist' %}">
+            <strong>Team Members</strong>
+            <span>Names, roles, photos, bios, skills, social links, and order.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:core_testimonial_changelist' %}">
+            <strong>Testimonials</strong>
+            <span>Client feedback, photos, companies, ratings, and active status.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:core_pricingpackage_changelist' %}">
+            <strong>Pricing Packages</strong>
+            <span>Service packages, prices, durations, features, and recommendations.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:contact_contactmessage_changelist' %}">
+            <strong>Contact Inbox</strong>
+            <span>Read and mark website contact form submissions.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:contact_quoterequest_changelist' %}">
+            <strong>Quote Requests</strong>
+            <span>Track project inquiries, budgets, deadlines, and status.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:core_seosetting_changelist' %}">
+            <strong>SEO Settings</strong>
+            <span>Meta title, description, keywords, and Open Graph images.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:core_faq_changelist' %}">
+            <strong>FAQ Section</strong>
+            <span>Questions, answers, categories, display order, and status.</span>
+        </a>
+        <a class="zars-dashboard-card" href="{% url 'admin:auth_user_changelist' %}">
+            <strong>Admin Users</strong>
+            <span>Manage staff accounts, permissions, passwords, and access.</span>
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+{% endblock %}

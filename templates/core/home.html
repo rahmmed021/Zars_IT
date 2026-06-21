@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-banner d-flex align-items-center" 
+         {% if site_setting.hero_bg_image %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.88) 100%), url('{{ site_setting.hero_bg_image.url }}') no-repeat center center / cover;"{% endif %}>
+    <div class="container py-5 animate-fade-in-up">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 text-start">
+                <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">WELCOME TO ZARS IT</span>
+                <h1 class="mb-4">
+                    {% if site_setting.hero_title %}
+                        {{ site_setting.hero_title }}
+                    {% else %}
+                        Smart Digital Solutions for Business Growth
+                    {% endif %}
+                </h1>
+                <p class="lead mb-5 opacity-90">
+                    {% if site_setting.hero_subtitle %}
+                        {{ site_setting.hero_subtitle }}
+                    {% else %}
+                        We provide top-notch full stack web development, premium branding and graphic design, and professional US tax return services.
+                    {% endif %}
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'contact:quote' %}" class="btn btn-primary-custom btn-lg"><i class="bi bi-rocket-takeoff me-2"></i>Get Started</a>
+                    <a href="{% url 'services:list' %}" class="btn btn-secondary-custom btn-lg"><i class="bi bi-grid-fill me-2"></i>Explore Services</a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                {% if site_setting.about_image %}
+                    <img src="{{ site_setting.about_image.url }}" alt="Zars IT Tech Workspace" class="img-fluid rounded-4 shadow-lg border border-secondary border-opacity-25 animate-fade-in-up" style="animation-delay: 0.2s;">
+                {% else %}
+                    <!-- Elegant SVG graphic in case no image is uploaded -->
+                    <div class="bg-primary-light p-5 rounded-4 shadow-lg border border-secondary border-opacity-10 text-center py-5">
+                        <i class="bi bi-code-square text-secondary display-1 d-block mb-3"></i>
+                        <span class="font-heading fs-4 fw-bold text-white d-block">Innovate. Design. Succeed.</span>
+                        <p class="text-white-50 small mt-2">Zars IT is dedicated to delivering high-performance digital projects.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2>Our Core <span>Services</span></h2>
+            <p>We deliver comprehensive digital solutions, artistic creative design, and professional administrative tax support.</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            {% if services %}
+                {% for svc in services %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card card-custom">
+                            {% if svc.image %}
+                                <div class="card-image-wrapper">
+                                    <img src="{{ svc.image.url }}" alt="{{ svc.title }}">
+                                </div>
+                            {% elif global_media.service_card %}
+                                <div class="card-image-wrapper">
+                                    <img src="{{ global_media.service_card.image_file.url }}" alt="{{ global_media.service_card.alt_text }}">
+                                </div>
+                            {% endif %}
+                            <div class="card-custom-body">
+                                <div class="card-icon">
+                                    <i class="bi {{ svc.icon }}"></i>
+                                </div>
+                                <h4 class="mb-3">{{ svc.title }}</h4>
+                                <p class="text-muted mb-4">{{ svc.short_description|truncatechars:120 }}</p>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top border-light">
+                                    <span class="text-primary fw-bold">Starts from ${{ svc.starting_price }}</span>
+                                    <a href="{% url 'services:detail' svc.slug %}" class="text-secondary fw-semibold text-decoration-none">Details <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-muted">
+                    <p>No services registered yet. Please log into the admin panel to add services.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'services:list' %}" class="btn btn-accent-custom btn-lg px-5">View All Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Intro Section -->
+<section class="section-padding bg-light-gray">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                {% if site_setting.about_image %}
+                    <img src="{{ site_setting.about_image.url }}" alt="About Zars IT" class="img-fluid rounded-4 shadow-md">
+                {% else %}
+                    <div class="bg-primary text-white p-5 rounded-4 shadow-md text-center py-5">
+                        <i class="bi bi-building display-3 text-secondary mb-3"></i>
+                        <h3>About Our Company</h3>
+                        <p class="lead opacity-75">Delivering quality digital solutions globally.</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-lg-6">
+                <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">ABOUT COMPANY</span>
+                <h2 class="font-heading fw-extrabold mb-4" style="font-size: 2.25rem;">We Help You <span>Navigate</span> the Modern Digital Landscape</h2>
+                <p class="lead text-muted mb-4">
+                    {% if site_setting.tagline %}
+                        "{{ site_setting.tagline }}"
+                    {% endif %}
+                </p>
+                <p class="text-muted mb-4">
+                    {% if site_setting.about_company %}
+                        {{ site_setting.about_company|linebreaks|truncatechars_html:400 }}
+                    {% else %}
+                        Zars IT is an industry-leading technology provider. We design beautiful user interfaces, build powerful web sites and applications, and offer comprehensive US tax preparation and filing support.
+                    {% endif %}
+                </p>
+                
+                <div class="row g-4 mb-4">
+                    {% if site_setting.mission %}
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-bullseye text-secondary fs-3 me-3 mt-1"></i>
+                            <div>
+                                <h5 class="mb-2">Our Mission</h5>
+                                <p class="small text-muted mb-0">{{ site_setting.mission|truncatechars:100 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if site_setting.vision %}
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-eye-fill text-secondary fs-3 me-3 mt-1"></i>
+                            <div>
+                                <h5 class="mb-2">Our Vision</h5>
+                                <p class="small text-muted mb-0">{{ site_setting.vision|truncatechars:100 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <a href="{% url 'core:about' %}" class="btn btn-primary-custom px-4">Learn More About Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Projects Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2>Our Featured <span>Projects</span></h2>
+            <p>Take a look at some of our recent creations and deliverables for local and international clients.</p>
+        </div>
+        
+        <div class="row g-4">
+            {% if projects %}
+                {% for proj in projects %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card card-custom">
+                            <div class="card-image-wrapper">
+                                {% if proj.main_image %}
+                                    <img src="{{ proj.main_image.url }}" alt="{{ proj.title }}">
+                                {% else %}
+                                    <img src="{% static 'img/placeholder.png' %}" alt="Placeholder">
+                                {% endif %}
+                            </div>
+                            <div class="card-custom-body">
+                                <span class="badge-custom mb-3 d-inline-block">{{ proj.get_category_display }}</span>
+                                <h4 class="mb-3">{{ proj.title }}</h4>
+                                <p class="text-muted mb-4">{{ proj.short_description|truncatechars:100 }}</p>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top border-light">
+                                    <span class="small text-muted"><i class="bi bi-calendar3 me-2"></i>{{ proj.completion_date|date:"F Y" }}</span>
+                                    <a href="{% url 'portfolio:detail' proj.slug %}" class="text-secondary fw-semibold text-decoration-none">Case Study <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-muted">
+                    <p>No portfolio projects available yet. Please add projects via Django admin.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'portfolio:list' %}" class="btn btn-accent-custom btn-lg px-5">Explore Full Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="container my-5">
+    <div class="cta-block text-center p-5 rounded-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 py-3">
+                <h2 class="mb-3">Ready to Accelerate Your Business Goals?</h2>
+                <p class="lead mb-4 opacity-90">Let's discuss how Zars IT can construct customized web systems, enhance branding, or manage tax compliance tasks for you.</p>
+                <a href="{% url 'contact:quote' %}" class="btn btn-primary-custom btn-lg px-4 me-3"><i class="bi bi-rocket-takeoff-fill me-2"></i>Get Free Quote</a>
+                <a href="{% url 'contact:contact' %}" class="btn btn-secondary-custom btn-lg px-4">Contact Our Team</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section-padding bg-light-gray">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2>What Our <span>Clients Say</span></h2>
+            <p>Customer satisfaction is our ultimate goal. Here are quotes from clients who trust Zars IT.</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            {% if testimonials %}
+                {% for test in testimonials %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars mb-3">
+                                {% with ''|center:test.rating as range %}
+                                {% for _ in range %}
+                                    <i class="bi bi-star-fill"></i>
+                                {% endfor %}
+                                {% endwith %}
+                            </div>
+                            <p class="text-muted mb-4 font-italic">"{{ test.message|truncatechars:180 }}"</p>
+                            <div class="d-flex align-items-center">
+                                {% if test.client_photo %}
+                                    <img src="{{ test.client_photo.url }}" alt="{{ test.client_name }}" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                {% else %}
+                                    <div class="bg-secondary text-primary rounded-circle d-flex align-items-center justify-content-center me-3 font-heading fw-bold" style="width: 50px; height: 50px;">
+                                        {{ test.client_name|slice:":2"|upper }}
+                                    </div>
+                                {% endif %}
+                                <div>
+                                    <h6 class="mb-0 text-primary font-heading fw-bold">{{ test.client_name }}</h6>
+                                    <span class="small text-muted">{{ test.client_company|default:"Individual Client" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-muted">
+                    <p>Default feedback: "Outstanding service and communication throughout the project." - John Doe, CEO</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Blog / Insights Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2>Latest <span>Articles & Insights</span></h2>
+            <p>Stay up to date with the latest web technologies, branding strategies, and US tax regulation advice.</p>
+        </div>
+        
+        <div class="row g-4">
+            {% if posts %}
+                {% for post in posts %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card card-custom">
+                            <div class="card-image-wrapper">
+                                {% if post.featured_image %}
+                                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+                                {% else %}
+                                    <img src="{% static 'img/placeholder.png' %}" alt="Placeholder">
+                                {% endif %}
+                            </div>
+                            <div class="card-custom-body">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="badge-custom">{{ post.category.name }}</span>
+                                    <span class="small text-muted">{{ post.published_date|date:"M d, Y" }}</span>
+                                </div>
+                                <h4 class="mb-3">{{ post.title|truncatechars:60 }}</h4>
+                                <p class="text-muted mb-4">{{ post.short_summary|truncatechars:120 }}</p>
+                                <a href="{% url 'blog:detail' post.slug %}" class="text-secondary fw-semibold text-decoration-none">Read Full Article <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-muted">
+                    <p>No blog posts published yet. Please log into the admin panel to add posts.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

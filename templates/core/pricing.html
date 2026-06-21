@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Banner -->
+<section class="detail-banner" {% if global_media.cta %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ global_media.cta.image_file.url }}') no-repeat center center / cover;"{% endif %}>
+    <div class="container py-4">
+        <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">AFFORDABLE PLANS</span>
+        <h1 class="display-5 font-heading">Pricing Packages</h1>
+        <p class="lead opacity-80 mt-2">Transparent pricing designed to fit projects of any size and complexity.</p>
+    </div>
+</section>
+
+<!-- Pricing Packages Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4 justify-content-center align-items-stretch">
+            {% if packages %}
+                {% for pkg in packages %}
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="card pricing-card w-100 p-4 {% if pkg.is_recommended %}recommended{% endif %} d-flex flex-column justify-content-between">
+                            <div>
+                                {% if pkg.is_recommended %}
+                                    <span class="pricing-badge">Popular Choice</span>
+                                {% endif %}
+                                
+                                <div class="text-center pt-3 pb-4">
+                                    <h4 class="font-heading mb-2">{{ pkg.package_name }}</h4>
+                                    <span class="small text-muted">{{ pkg.service.title|default:"All-round support" }}</span>
+                                    <div class="my-4">
+                                        <span class="display-4 fw-extrabold text-primary font-heading">${{ pkg.price|floatformat:0 }}</span>
+                                        <span class="text-muted">/ {{ pkg.duration }}</span>
+                                    </div>
+                                </div>
+                                
+                                <hr class="my-4">
+                                
+                                <ul class="list-unstyled mb-5">
+                                    {% for feat in pkg.get_features_list %}
+                                        <li class="d-flex align-items-start mb-3">
+                                            <i class="bi bi-patch-check-fill text-secondary me-3 fs-5 mt-0.5"></i>
+                                            <span class="text-muted">{{ feat }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            
+                            <div class="text-center pt-2">
+                                <a href="{% url 'contact:quote' %}?service={{ pkg.service.id }}&budget={{ pkg.price }}" class="btn {% if pkg.is_recommended %}btn-accent-custom{% else %}btn-primary-custom{% endif %} w-100 py-3">
+                                    Choose {{ pkg.package_name }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-muted">
+                    <p>No pricing packages configured yet. Please configure pricing packages in Django admin.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="mt-5 text-center p-5 rounded-4 bg-light-gray">
+            <h4 class="font-heading mb-2">Need a Custom Enterprise Plan?</h4>
+            <p class="text-muted mb-4">Have specific business requirements or a custom development scope? Let's discuss a tailored package.</p>
+            <a href="{% url 'contact:quote' %}" class="btn btn-primary-custom px-5">Request a Custom Quote</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

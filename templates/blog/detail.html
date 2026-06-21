@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Banner -->
+<section class="detail-banner" {% if post.featured_image %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ post.featured_image.url }}') no-repeat center center / cover;"{% elif global_media.blog %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ global_media.blog.image_file.url }}') no-repeat center center / cover;"{% endif %}>
+    <div class="container py-4">
+        <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">
+            {{ post.category.name }}
+        </span>
+        <h1 class="display-6 font-heading text-white">{{ post.title }}</h1>
+        <div class="d-flex justify-content-center align-items-center mt-3 text-white-50 small flex-wrap gap-3">
+            <span><i class="bi bi-person-fill text-secondary me-2"></i>By {{ post.author_name }}</span>
+            <span><i class="bi bi-calendar3 text-secondary me-2"></i>{{ post.published_date|date:"F d, Y" }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Article Details Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Left Side: Article Content -->
+            <div class="col-lg-8">
+                {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="img-fluid rounded-4 shadow-sm mb-5 w-100" style="max-height: 420px; object-fit: cover;">
+                {% endif %}
+                
+                <!-- Main Rich Text / Content -->
+                <div class="text-dark mb-5 fs-6 leading-relaxed blog-content-area">
+                    {{ post.full_content|safe }}
+                </div>
+                
+                {% if post.get_tags_list %}
+                <div class="pt-4 border-top border-light mb-5">
+                    <span class="fw-semibold text-primary me-3"><i class="bi bi-tags-fill text-secondary me-2"></i>Tags:</span>
+                    {% for tag in post.get_tags_list %}
+                        <span class="badge bg-light text-primary border border-secondary border-opacity-10 me-1">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Right Side: Sidebar -->
+            <div class="col-lg-4">
+                <!-- Categories Widget -->
+                <div class="card border-light shadow-sm p-4 mb-4">
+                    <h4 class="font-heading mb-3 text-primary border-bottom pb-2">Categories</h4>
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'blog:list' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            All Categories
+                        </a>
+                        {% for cat in categories %}
+                            <a href="{% url 'blog:list' %}?category={{ cat.slug }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {% if post.category == cat %}fw-bold text-secondary{% endif %}">
+                                {{ cat.name }}
+                                <span class="badge bg-light text-primary border border-secondary border-opacity-10 rounded-pill">{{ cat.posts.count }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Recent Posts Widget -->
+                {% if recent_posts %}
+                <div class="card border-light shadow-sm p-4 mb-4">
+                    <h4 class="font-heading mb-3 text-primary border-bottom pb-2">Recent Articles</h4>
+                    {% for rpost in recent_posts %}
+                        <div class="d-flex mb-3 align-items-start">
+                            {% if rpost.featured_image %}
+                                <img src="{{ rpost.featured_image.url }}" alt="{{ rpost.title }}" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-secondary text-primary rounded d-flex align-items-center justify-content-center me-3 font-heading fw-bold" style="min-width: 60px; height: 60px;">
+                                    IT
+                                </div>
+                            {% endif %}
+                            <div>
+                                <h6 class="mb-1" style="font-size: 0.9rem; line-height: 1.3;">
+                                    <a href="{% url 'blog:detail' rpost.slug %}" class="text-decoration-none text-dark hover-secondary">{{ rpost.title|truncatechars:45 }}</a>
+                                </h6>
+                                <span class="small text-muted" style="font-size: 0.75rem;">{{ rpost.published_date|date:"F d, Y" }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

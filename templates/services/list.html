@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Banner -->
+<section class="detail-banner" {% if global_media.service_banner %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ global_media.service_banner.image_file.url }}') no-repeat center center / cover;"{% endif %}>
+    <div class="container py-4">
+        <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">WHAT WE DO</span>
+        <h1 class="display-5 font-heading">Our Services</h1>
+        <p class="lead opacity-80 mt-2">Professional digital, branding, and tax management solutions for businesses.</p>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+            {% if services %}
+                {% for svc in services %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card card-custom d-flex flex-column justify-content-between">
+                            <div>
+                                {% if svc.image %}
+                                    <div class="card-image-wrapper">
+                                        <img src="{{ svc.image.url }}" alt="{{ svc.title }}">
+                                    </div>
+                                {% elif global_media.service_card %}
+                                    <div class="card-image-wrapper">
+                                        <img src="{{ global_media.service_card.image_file.url }}" alt="{{ global_media.service_card.alt_text }}">
+                                    </div>
+                                {% endif %}
+                                <div class="card-custom-body">
+                                    <div class="card-icon">
+                                        <i class="bi {{ svc.icon }}"></i>
+                                    </div>
+                                    <h3 class="font-heading mb-3">{{ svc.title }}</h3>
+                                    <p class="text-muted mb-4">{{ svc.short_description }}</p>
+                                    
+                                    {% if svc.get_tech_list %}
+                                    <div class="mb-4">
+                                        {% for tech in svc.get_tech_list %}
+                                            <span class="badge bg-light text-primary border border-secondary border-opacity-10 mb-1">{{ tech }}</span>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="card-custom-body pt-0">
+                                <hr class="my-4">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span class="small text-muted d-block">Starting price</span>
+                                        <span class="text-primary fw-bold font-heading fs-5">${{ svc.starting_price }}</span>
+                                    </div>
+                                    <a href="{% url 'services:detail' svc.slug %}" class="btn btn-primary-custom px-4">Details <i class="bi bi-chevron-right ms-1"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-muted">
+                    <p>No services currently listed. Please log into the Django admin panel to add services.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

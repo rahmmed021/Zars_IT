@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div class="zars-admin-brand">
+    <span class="zars-admin-mark">Z</span>
+    <div>
+        <h1 id="site-name"><a href="{% url 'admin:index' %}">Zars IT Admin CMS</a></h1>
+        <p>Manage website content, media, messages, SEO, and services.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}

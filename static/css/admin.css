@@ -1,0 +1,169 @@
+:root {
+    --primary: #0a192f;
+    --primary-light: #172a45;
+    --secondary: #00b4d8;
+    --accent: #f77f00;
+}
+
+body,
+#container {
+    background: #101418;
+}
+
+#content {
+    padding: 28px 32px;
+}
+
+.dashboard #content {
+    width: auto;
+}
+
+.dashboard #content-main {
+    float: none;
+    width: 100%;
+}
+
+#content-related {
+    display: none;
+}
+
+#header {
+    background: var(--primary);
+    color: #fff;
+}
+
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+    color: #fff;
+}
+
+.zars-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.zars-admin-mark {
+    align-items: center;
+    background: var(--secondary);
+    border-radius: 10px;
+    color: var(--primary);
+    display: inline-flex;
+    font-size: 22px;
+    font-weight: 800;
+    height: 42px;
+    justify-content: center;
+    width: 42px;
+}
+
+.zars-admin-brand p {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    margin: 2px 0 0;
+}
+
+div.breadcrumbs {
+    background: var(--primary-light);
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: var(--primary);
+}
+
+a:link,
+a:visited {
+    color: #0077b6;
+}
+
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button {
+    background: var(--primary);
+    border-radius: 6px;
+}
+
+.button.default,
+input[type=submit].default,
+.submit-row input.default {
+    background: var(--accent);
+}
+
+.zars-dashboard {
+    margin: 0 auto;
+    max-width: 1320px;
+}
+
+.zars-dashboard-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(3, minmax(260px, 1fr));
+}
+
+.zars-dashboard-card {
+    background: #ffffff;
+    border: 1px solid #d7dee8;
+    border-radius: 10px;
+    box-shadow: none;
+    display: block;
+    min-height: 150px;
+    padding: 28px 30px;
+    text-decoration: none;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.zars-dashboard-card:hover,
+.zars-dashboard-card:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 12px 30px rgba(0, 180, 216, 0.16);
+    transform: translateY(-2px);
+}
+
+.zars-dashboard-card strong {
+    color: #0b1b33;
+    display: block;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.zars-dashboard-card span {
+    color: #60728f;
+    display: block;
+    font-size: 20px;
+    line-height: 1.48;
+}
+
+@media (max-width: 1100px) {
+    .zars-dashboard-grid {
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    #content {
+        padding: 18px;
+    }
+
+    .zars-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .zars-dashboard-card {
+        min-height: 126px;
+        padding: 24px;
+    }
+
+    .zars-dashboard-card strong {
+        font-size: 22px;
+    }
+
+    .zars-dashboard-card span {
+        font-size: 17px;
+    }
+}

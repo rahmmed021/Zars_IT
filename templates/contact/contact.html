@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="contact-dark-section">
+    <div class="container">
+        <div class="contact-dark-panel">
+            <div class="row g-5 align-items-stretch">
+                <div class="col-lg-5">
+                    <div class="contact-dark-left">
+                        <div>
+                            <h1>Contact<br>Us</h1>
+                            <span class="contact-title-line"></span>
+                        </div>
+
+                        <div class="contact-info-line">
+                            <span>Contact Info :</span>
+                            {% if site_setting.phone_number %}
+                                <a href="tel:{{ site_setting.phone_number }}">{{ site_setting.phone_number }}</a>
+                            {% else %}
+                                <a href="tel:+13173635624">+1 (317) 363-5624</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <form method="post" action="{% url 'contact:contact' %}" class="contact-minimal-form" novalidate>
+                        {% csrf_token %}
+
+                        <div class="contact-field">
+                            {{ form.name }}
+                            {% if form.name.errors %}<div class="contact-error">{{ form.name.errors.0 }}</div>{% endif %}
+                        </div>
+
+                        <div class="contact-field">
+                            {{ form.email }}
+                            {% if form.email.errors %}<div class="contact-error">{{ form.email.errors.0 }}</div>{% endif %}
+                        </div>
+
+                        <div class="contact-field">
+                            {{ form.phone }}
+                            {% if form.phone.errors %}<div class="contact-error">{{ form.phone.errors.0 }}</div>{% endif %}
+                        </div>
+
+                        <div class="contact-field">
+                            {{ form.service_interested }}
+                            {% if form.service_interested.errors %}<div class="contact-error">{{ form.service_interested.errors.0 }}</div>{% endif %}
+                        </div>
+
+                        <div class="contact-field">
+                            {{ form.subject }}
+                            {% if form.subject.errors %}<div class="contact-error">{{ form.subject.errors.0 }}</div>{% endif %}
+                        </div>
+
+                        <div class="contact-field">
+                            {{ form.message }}
+                            {% if form.message.errors %}<div class="contact-error">{{ form.message.errors.0 }}</div>{% endif %}
+                        </div>
+
+                        <div class="contact-form-actions">
+                            <button type="reset">Cancel</button>
+                            <button type="submit">Send</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-map-section">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-4">
+                <div class="contact-location-card">
+                    <span class="badge-custom">Location</span>
+                    <h2>{{ site_setting.map_title|default:"Zars IT Office" }}</h2>
+                    <p>{{ site_setting.office_address|default:"8845 Providence Dr, Fishers, IN 46038" }}</p>
+
+                    <div class="contact-location-list">
+                        <div>
+                            <i class="bi bi-envelope-fill"></i>
+                            <span>{{ site_setting.contact_email|default:"info@zarsit.com" }}</span>
+                        </div>
+                        <div>
+                            <i class="bi bi-clock-fill"></i>
+                            <span>{{ site_setting.business_hours|default:"Mon - Fri: 9:00 AM - 6:00 PM" }}</span>
+                        </div>
+                    </div>
+
+                    {% if site_setting.map_link_url %}
+                        <a href="{{ site_setting.map_link_url }}" target="_blank" class="btn btn-accent-custom mt-4">View on Map</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="contact-map-frame">
+                    {% if site_setting.map_embed_url %}
+                        <iframe src="{{ site_setting.map_embed_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    {% else %}
+                        <div class="contact-map-fallback">
+                            <i class="bi bi-map-fill"></i>
+                            <h3>Map location is managed from admin</h3>
+                            <p>Add a Google Maps embed URL in Site Settings to show the interactive map here.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

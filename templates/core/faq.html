@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Banner -->
+<section class="detail-banner" {% if global_media.cta %}style="background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(23,42,69,0.85) 100%), url('{{ global_media.cta.image_file.url }}') no-repeat center center / cover;"{% endif %}>
+    <div class="container py-4">
+        <span class="badge bg-secondary text-primary px-3 py-2 rounded-pill font-heading fw-bold mb-3">HELP CENTER</span>
+        <h1 class="display-5 font-heading">Frequently Asked Questions</h1>
+        <p class="lead opacity-80 mt-2">Find quick answers to common queries about our web, design, and tax return operations.</p>
+    </div>
+</section>
+
+<!-- FAQ Accordion Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                
+                {% if faqs %}
+                    <!-- We group them in headings by category -->
+                    {% regroup faqs by get_category_display as category_list %}
+                    
+                    {% for category in category_list %}
+                        <div class="mb-5">
+                            <h3 class="font-heading mb-4 text-primary border-bottom pb-2">
+                                <i class="bi bi-folder-fill text-secondary me-2"></i>{{ category.grouper }}
+                            </h3>
+                            
+                            <div class="accordion accordion-custom" id="accordionFAQ_{{ forloop.counter }}">
+                                {% for faq in category.list %}
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="heading_{{ faq.id }}">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse_{{ faq.id }}" aria-expanded="false" aria-controls="collapse_{{ faq.id }}">
+                                                {{ faq.question }}
+                                            </button>
+                                        </h2>
+                                        <div id="collapse_{{ faq.id }}" class="accordion-collapse collapse" aria-labelledby="heading_{{ faq.id }}" data-bs-parent="#accordionFAQ_{{ forloop.parentloop.counter }}">
+                                            <div class="accordion-body text-muted bg-light bg-opacity-25">
+                                                {{ faq.answer|linebreaks }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                    
+                {% else %}
+                    <div class="text-center text-muted">
+                        <p>No questions are currently listed. Please manage FAQs in Django admin.</p>
+                    </div>
+                {% endif %}
+                
+                <div class="text-center mt-5 p-5 rounded-4 bg-light-gray">
+                    <h4 class="font-heading mb-2">Still Have Questions?</h4>
+                    <p class="text-muted mb-4">If you cannot find the answer to your inquiry, please submit a message through our contact form.</p>
+                    <a href="{% url 'contact:contact' %}" class="btn btn-primary-custom px-5">Submit an Inquiry</a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
